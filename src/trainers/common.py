@@ -89,6 +89,12 @@ def init_wandb(cfg: dict, seed: int):
         os.environ.setdefault("WANDB_DIR", cache_dir)
         os.environ.setdefault("WANDB_CACHE_DIR", cache_dir)
 
+        try:
+            import pandas  # noqa: F401
+            import pyarrow  # noqa: F401
+        except Exception:
+            pass
+
         import wandb
         project = wcfg.get("project", "dcm-otfcl-cvpr2024")
         entity = wcfg.get("entity", None)

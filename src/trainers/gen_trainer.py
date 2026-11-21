@@ -162,6 +162,7 @@ def run_generation(cfg: dict, seed: int, out_dir: str, log_every: int = 100) -> 
         reals = torch.cat([xb for xb, _ in iterate_test(test, pre)])
         idx = torch.randperm(len(reals), generator=torch.Generator().manual_seed(0))[:n_fid]
         res["fid"] = fid(InceptionFeatures(device), reals[idx], fakes)
+        print(f"  [Đánh giá FID] FID={res['fid']:.2f}", flush=True)
 
     # Đẩy ảnh mẫu và metrics cuối cùng lên W&B
     if wb_run is not None:
@@ -179,7 +180,12 @@ def run_generation(cfg: dict, seed: int, out_dir: str, log_every: int = 100) -> 
                 wb_run.log({"eval/generated_samples": wandb.Image(samples_path)})
             wb_run.summary.update(wb_summary)
             res["wandb_url"] = getattr(wb_run, "url", None)
+        except Exception as e:
+            print(f"  [wandb warning] Lỗi đồng bộ summary: {e}", flush=True)
         finally:
-            wb_run.finish()
+            try:
+                wb_run.finish()
+            except Exception:
+                pass
 
     return res
