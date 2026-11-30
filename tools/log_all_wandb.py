@@ -8,7 +8,6 @@ Script này tự động:
 """
 from __future__ import annotations
 
-import copy
 import json
 import os
 import re
@@ -145,26 +144,14 @@ EXPERIMENTS = [
     },
     {
         "row_key": "Sinh ảnh IDDPM",
-        "name": "gen_fast_dcm_se",
+        "name": "gen_mnist",
         "config_path": "configs/generation_mnist.yaml",
         "overrides": {
-            "data.image_size": 16,
-            "data.channels": 1,
             "data.max_samples_per_task": 640,
             "model.unet.base": 32,
-            "model.unet.mults": [1, 2],
-            "model.unet.n_res": 1,
-            "model.unet.attn_res": [8],
-            "model.unet.dropout": 0.0,
-            "train.iters_per_step": 2,
-            "train.lr": 0.0005,
             "eval.n_fid": 200,
             "eval.sample_steps": 50,
-            "eval.compute_fid": False,
-            "memory.type": "dcm",
-            "memory.pi": 64,
-            "memory.rho": 10,
-            "memory.lambda": 60.0,
+            "eval.compute_fid": True,
         },
         "tags": ["lab1-reproduction", "generation", "iddpm", "split-mnist"],
     },

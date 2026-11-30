@@ -2,7 +2,7 @@
 name: cls_mnist
 task: classification
 device: auto
-seeds: [0, 1, 2, 3, 4]
+seeds: [0, 1, 2]
 data:
   name: mnist
   n_tasks: 5

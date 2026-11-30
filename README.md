@@ -49,6 +49,7 @@ pip install -r requirements.txt
 Chạy kiểm thử toàn bộ 28 unit tests:
 ```bash
 pytest
+# hoặc: python -m pytest
 ```
 
 ---
