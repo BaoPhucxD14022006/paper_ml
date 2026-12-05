@@ -101,7 +101,7 @@ EXPERIMENTS = [
             "memory.type": "dcm",
             "memory.kdm": "js",
             "memory.js_mode": "dimwise",
-            "memory.lambda": 0.115,
+            "memory.lambda": 0.06,
         },
         "tags": ["lab2-empirics", "table4", "dcm-js", "dimwise", "classification"],
     },

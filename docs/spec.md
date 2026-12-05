@@ -57,7 +57,8 @@ Thực nghiệm chạy trên 3 seed ngẫu nhiên (`0, 1, 2`) theo cấu hình $
 | **DCM-SE** ($\lambda=75$, Eq. 12 in) | `farthest` ($\arg\max$) | 15 | 1748 | 5.5 s | **55.58% ± 6.33%** |
 | **DCM-SE** ($\lambda=75$, lời văn) | `nearest` ($\arg\min$) | 15 | 1748 | 6.5 s | **62.99% ± 12.83%** |
 | **DCM-SE + Quantile (Đề xuất)** | `quantile` | 15 | 1748 | 14.3 s | **72.41% ± 11.94%** *(Seed 1: **80.25%**)* |
-| **DCM-JS** (Exact, $t^\star=100$) | `nearest` | 15 | 142 | 18.9 s | **38.49% ± 0.71%** *(Bị bão hòa $\ln 2$)* |
+| **DCM-JS** (Exact, $t^\star=100$) | `nearest` | 15 | 142 | 18.9 s | **38.49% ± 0.71%** *(Bão hòa $\ln 2$)* |
+| **DCM-JS (Dimwise, $\lambda=0.06$)** | `nearest` | 13.7 | 1727 | 13.0 s | **64.61% ± 2.47%** *(Phá bão hòa $\ln 2$)* |
 
 ---
 

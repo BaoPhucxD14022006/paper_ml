@@ -87,7 +87,7 @@ def main():
         ("reservoir", {"memory.type": "reservoir", "memory.memory_size": 2000}),
         ("dcm_se_lam75", {"memory.type": "dcm", "memory.kdm": "se", "memory.lambda": 75.0}),
         ("dcm_se_lam85", {"memory.type": "dcm", "memory.kdm": "se", "memory.lambda": 85.0}),
-        ("dcm_js_dimwise", {"memory.type": "dcm", "memory.kdm": "js", "memory.js_mode": "dimwise", "memory.lambda": 0.115}),
+        ("dcm_js_dimwise", {"memory.type": "dcm", "memory.kdm": "js", "memory.js_mode": "dimwise", "memory.lambda": 0.06}),
         ("dcm_js_exact", {"memory.type": "dcm", "memory.kdm": "js", "memory.js_mode": "exact", "memory.lambda": 0.5}),
     ]
     for name, ov in cls_variants:
